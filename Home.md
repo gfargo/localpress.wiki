@@ -34,4 +34,3 @@ localpress is a CLI tool that processes WordPress media on your local machine an
 
 - **GitHub Issues**: [Report bugs or request features](https://github.com/gfargo/localpress/issues)
 - **GitHub Discussions**: [Ask questions](https://github.com/gfargo/localpress/discussions)
-- **Email**: <griffenfargo@gmail.com>
