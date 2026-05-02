@@ -1,5 +1,3 @@
-# localpress Documentation
-
 > "Your laptop, your library."
 
 Welcome to the localpress documentation. This wiki serves as the main source of truth for using, configuring, and extending localpress.
@@ -36,4 +34,4 @@ localpress is a CLI tool that processes WordPress media on your local machine an
 
 - **GitHub Issues**: [Report bugs or request features](https://github.com/gfargo/localpress/issues)
 - **GitHub Discussions**: [Ask questions](https://github.com/gfargo/localpress/discussions)
-- **Email**: griffenfargo@gmail.com
+- **Email**: <griffenfargo@gmail.com>

@@ -1,5 +1,3 @@
-# AI Agent Integration
-
 localpress ships with a companion **skill** (markdown instruction sheet) that teaches AI agents how to drive the CLI and compose it with whatever WordPress MCP server you already have connected.
 
 ## What is a Skill?

@@ -1,5 +1,3 @@
-# Configuration
-
 localpress stores configuration in `~/.config/localpress/` (macOS/Linux) or `%APPDATA%\localpress\` (Windows).
 
 ## Config File Location

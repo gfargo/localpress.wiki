@@ -1,4 +1,3 @@
-# Getting Started
 
 This guide will help you install localpress and connect your first WordPress site.
 
