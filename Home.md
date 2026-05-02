@@ -1,8 +1,3 @@
----
-title: "localpress Documentation"
-description: "Local-compute WordPress media optimization CLI"
----
-
 # localpress Documentation
 
 > "Your laptop, your library."

@@ -1,8 +1,3 @@
----
-title: "Getting Started"
-description: "Installation and first steps with localpress"
----
-
 # Getting Started
 
 This guide will help you install localpress and connect your first WordPress site.

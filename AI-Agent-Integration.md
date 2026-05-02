@@ -1,8 +1,3 @@
----
-title: "AI Agent Integration"
-description: "Using localpress with Claude Desktop, Cursor, and other MCP clients"
----
-
 # AI Agent Integration
 
 localpress ships with a companion **skill** (markdown instruction sheet) that teaches AI agents how to drive the CLI and compose it with whatever WordPress MCP server you already have connected.

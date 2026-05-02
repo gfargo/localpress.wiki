@@ -1,8 +1,3 @@
----
-title: "Commands Reference"
-description: "Complete CLI command documentation"
----
-
 # Commands Reference
 
 localpress has 15 commands organized into 5 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.

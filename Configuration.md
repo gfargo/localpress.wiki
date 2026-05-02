@@ -1,8 +1,3 @@
----
-title: "Configuration"
-description: "Config files, profiles, and site management"
----
-
 # Configuration
 
 localpress stores configuration in `~/.config/localpress/` (macOS/Linux) or `%APPDATA%\localpress\` (Windows).
