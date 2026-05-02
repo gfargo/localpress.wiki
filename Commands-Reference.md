@@ -1,0 +1,275 @@
+---
+title: "Commands Reference"
+description: "Complete CLI command documentation"
+---
+
+# Commands Reference
+
+localpress has 15 commands organized into 5 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+
+## Setup Commands
+
+### `init`
+Connect a WordPress site (interactive Ink wizard).
+
+```bash
+# Interactive wizard
+localpress init
+
+# Non-interactive
+localpress init --url https://site.com --username admin --app-password "xxxx xxxx xxxx"
+```
+
+### `sites`
+List, add, switch, or remove configured sites.
+
+```bash
+# List all sites
+localpress sites
+
+# Switch active site
+localpress sites use production
+
+# Add a site
+localpress sites add production --url https://site.com
+
+# Remove a site
+localpress sites remove staging
+```
+
+### `doctor`
+Show backend availability, plugin detection, and fix issues.
+
+```bash
+# Check connection and capabilities
+localpress doctor
+
+# Try to fix issues automatically
+localpress doctor --fix
+
+# Check plugin detection
+localpress doctor --plugins
+```
+
+### `config`
+Read/write config values, manage named profiles.
+
+```bash
+# Set global defaults
+localpress config set defaults.quality 80
+localpress config set defaults.format webp
+
+# Create a named optimization profile
+localpress config set-profile hero --quality 75 --format webp --max-width 1920
+
+# List all profiles
+localpress config list-profiles
+
+# Print full config
+localpress config list
+```
+
+## Discovery & Auditing Commands
+
+### `list`
+Browse the media library with filters.
+
+```bash
+# List all media
+localpress list
+
+# List unoptimized images only
+localpress list --unoptimized
+
+# List large images (>1MB)
+localpress list --larger-than 1048576
+
+# List with JSON output
+localpress list --json
+```
+
+### `show`
+Detailed metadata and processing history for a specific attachment.
+
+```bash
+localpress show 123
+# Where 123 is the attachment ID
+```
+
+### `audit`
+Comprehensive library health check.
+
+```bash
+# Run all audit checks
+localpress audit
+
+# Run specific checks only
+localpress audit --display-size --duplicates
+
+# Export as JSON
+localpress audit --json
+```
+
+**Available audit checks:**
+- `--unoptimized`: Images never processed by localpress
+- `--large`: Images over a size threshold (default 1MB)
+- `--missing-alt`: Images without alt text
+- `--display-size`: Images significantly larger than their largest WP thumbnail
+- `--duplicates`: Perceptually identical images via dHash
+- `--broken-refs`: Attachment URLs that 404
+- `--orphans`: Files on disk with no DB record (requires WP-CLI)
+
+### `references`
+Find every post/page that uses an attachment.
+
+```bash
+localpress references 123
+# Shows where attachment 123 is used
+```
+
+## Processing Commands
+
+### `optimize`
+Compress images with sharp or jSquash WASM codecs.
+
+```bash
+# Optimize specific attachments
+localpress optimize 123 124 125
+
+# Bulk optimize (dry-run by default)
+localpress optimize --unoptimized
+# Execute for real:
+localpress optimize --unoptimized --apply
+
+# Use jSquash WASM codecs for better PNG compression
+localpress optimize 123 --encoder jsquash
+
+# Use a named profile
+localpress optimize 123 --profile hero
+```
+
+### `convert`
+Format conversion (JPEG → WebP, PNG → AVIF).
+
+```bash
+# Convert to WebP
+localpress convert 123 124 --to webp
+
+# Convert to AVIF with custom quality
+localpress convert 123 --to avif --quality 50
+
+# Convert and replace original
+localpress convert 123 --to webp --replace
+```
+
+### `resize`
+Resize preserving aspect ratio, regenerate thumbnails.
+
+```bash
+# Resize to max 1200px wide
+localpress resize 123 124 --max-width 1200
+
+# Resize to exact dimensions (crops if needed)
+localpress resize 123 --width 800 --height 600
+
+# Resize and regenerate WordPress thumbnails
+localpress resize 123 --regenerate-thumbnails
+```
+
+### `remove-bg`
+AI background removal using local ONNX Runtime.
+
+```bash
+# Remove background (downloads model on first use)
+localpress remove-bg 123
+
+# Remove background with white fill
+localpress remove-bg 123 --bg "#ffffff"
+
+# Use lightweight model for faster processing
+localpress remove-bg 123 --model u2netp
+
+# Use system Python rembg instead of built-in ONNX
+localpress remove-bg 123 --rembg
+```
+
+## Round-trip Editing Command
+
+### `edit`
+Download → editor → watch → sync (the killer feature).
+
+```bash
+# Open in default editor, watch for saves, sync back
+localpress edit 123
+
+# Open in a specific app
+localpress edit 123 --with "GIMP"
+localpress edit 123 --with "Photoshop"
+
+# Open without watching (manual upload later)
+localpress edit 123 --no-watch
+```
+
+The `edit` command:
+1. Downloads the attachment to a temporary directory
+2. Opens it in your default image editor
+3. Watches for file saves
+4. Automatically uploads each save back to WordPress
+5. Press Enter to stop watching
+
+## Low-level Commands
+
+### `pull`
+Download attachments to local disk.
+
+```bash
+# Download attachments to current directory
+localpress pull 123 124
+
+# Download to a specific directory
+localpress pull 123 --to ./downloads
+
+# Download with original filename
+localpress pull 123 --preserve-filename
+```
+
+### `push`
+Upload local files with replace-in-place fallback.
+
+```bash
+# Upload a local file as a new attachment
+localpress push ./optimized.webp
+
+# Upload as a replacement for an existing attachment
+localpress push ./optimized.webp --replace 123
+
+# Upload with specific title and alt text
+localpress push ./photo.jpg --title "Product Shot" --alt "Red product on white background"
+```
+
+## Global Flags
+
+All commands support these global flags:
+
+| Flag | Effect |
+|------|--------|
+| `--site <name>` | Override the active site for this command |
+| `--json` | Machine-readable NDJSON output (always use from agents) |
+| `--quiet` | Errors only; suppress info messages |
+| `--dry-run` | Show what would happen without executing |
+| `--apply` | Execute bulk operations (overrides default dry-run) |
+| `--strict` | Fail loudly when capability fallbacks would activate |
+| `--concurrency <n>` | Parallel workers for bulk ops (default: CPU cores - 1) |
+| `--yes` | Skip confirmation prompts |
+
+## Exit Codes
+
+| Code | Meaning |
+|------|---------|
+| 0 | Success |
+| 1 | Generic error (per-item failures in bulk ops) |
+| 2 | Invalid usage (bad arguments) |
+| 3 | Config error (no active site, malformed config) |
+| 4 | Network error (couldn't reach the WP site) |
+| 5 | Auth error (Application Password rejected) |
+| 6 | Capability unavailable (e.g., replace-in-place needs WP-CLI) |
