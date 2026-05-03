@@ -1,4 +1,4 @@
-localpress has 15 commands organized into 5 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 18 commands organized into 5 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -65,7 +65,7 @@ localpress config list
 ## Discovery & Auditing Commands
 
 ### `list`
-Browse the media library with filters.
+Browse the media library with filters, sorting, and interactive TUI mode.
 
 ```bash
 # List all media
@@ -77,9 +77,43 @@ localpress list --unoptimized
 # List large images (>1MB)
 localpress list --larger-than 1048576
 
+# Sort by file size, largest first
+localpress list --sort size
+
+# Sort by name, alphabetically
+localpress list --sort name --order asc
+
+# Paginate through results
+localpress list --page 2 --limit 25
+
+# Interactive TUI browser (keyboard navigation + sidebar)
+localpress list --interactive
+localpress list -i
+
 # List with JSON output
 localpress list --json
 ```
+
+**Sort fields:** `date` (default), `name`, `size`, `id`
+**Sort order:** `desc` (default), `asc`
+
+> The interactive TUI (`-i`) renders inline image thumbnails in supported terminals (iTerm2, Warp, WezTerm, Kitty). Keyboard shortcuts: `↑↓`/`jk` navigate, `←→`/`nb` page, `o` optimize, `e` edit, `↵` show details, `q` quit.
+
+### `stats`
+Cumulative processing stats pulled from local SQLite — no network call required.
+
+```bash
+# Show stats for the active site
+localpress stats
+
+# Show stats for every configured site
+localpress stats --all-sites
+
+# Machine-readable output
+localpress stats --json
+```
+
+Output includes: files touched, operations succeeded/failed, total bytes saved (with % reduction), last run date, and a per-operation breakdown table showing counts, bytes saved, and average duration.
 
 ### `show`
 Detailed metadata and processing history for a specific attachment.
@@ -168,6 +202,33 @@ localpress resize 123 --width 800 --height 600
 # Resize and regenerate WordPress thumbnails
 localpress resize 123 --regenerate-thumbnails
 ```
+
+### `caption`
+Generate alt-text for images using a local [Ollama](https://ollama.com) vision model. No cloud API. No credits.
+
+> **Requires Ollama** — see the [Ollama Setup guide](Ollama-Setup) for installation and model recommendations.
+
+```bash
+# Caption specific attachments
+localpress caption 123 124
+
+# Bulk-caption all images with no alt text
+localpress caption --missing-alt
+
+# Preview without writing to WordPress
+localpress caption --missing-alt --dry-run
+
+# Replace existing alt text
+localpress caption 123 --overwrite
+
+# Use a specific Ollama model
+localpress caption 123 --model llava
+
+# List locally available vision models
+localpress caption --list-models
+```
+
+**Recommended models:** `moondream` (~1.7 GB, fast), `llava` (~4.7 GB, higher quality)
 
 ### `remove-bg`
 AI background removal using local ONNX Runtime.
