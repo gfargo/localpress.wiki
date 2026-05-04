@@ -97,7 +97,7 @@ localpress list --json
 **Sort fields:** `date` (default), `name`, `size`, `id`
 **Sort order:** `desc` (default), `asc`
 
-> The interactive TUI (`-i`) renders inline image thumbnails in supported terminals (iTerm2, Warp, WezTerm, Kitty). Keyboard shortcuts: `↑↓`/`jk` navigate, `←→`/`nb` page, `o` optimize, `e` edit, `↵` show details, `q` quit.
+> The interactive TUI (`-i`) renders inline image thumbnails in supported terminals (iTerm2, Warp, WezTerm, Kitty). Your last page and cursor position are remembered across sessions. Keyboard shortcuts: `↑↓`/`jk` navigate, `←→`/`nb` page, `/` search, `o` optimize, `O` optimize+preview, `r` remove-bg, `R` remove-bg+preview, `c` convert, `s` resize, `a` caption, `e` edit, `W` open in WP admin, `P` open in browser, `p` inline preview, `↵` details, `q` quit.
 
 ### `stats`
 Cumulative processing stats pulled from local SQLite — no network call required.
@@ -173,6 +173,9 @@ localpress optimize 123 --encoder jsquash
 
 # Use a named profile
 localpress optimize 123 --profile hero
+
+# Open browser preview to adjust settings before applying
+localpress optimize 123 --preview
 ```
 
 ### `convert`
@@ -240,12 +243,23 @@ localpress remove-bg 123
 # Remove background with white fill
 localpress remove-bg 123 --bg "#ffffff"
 
-# Use lightweight model for faster processing
+# Use the best model (BiRefNet, state-of-the-art, ~224MB)
+localpress remove-bg 123 --model birefnet-lite
+
+# Use ISNet for better edge quality than U2-Net (~176MB)
+localpress remove-bg 123 --model isnet-general-use
+
+# Use lightweight model for faster processing (~4.7MB)
 localpress remove-bg 123 --model u2netp
+
+# Open browser preview to adjust model, threshold, and background
+localpress remove-bg 123 --preview
 
 # Use system Python rembg instead of built-in ONNX
 localpress remove-bg 123 --rembg
 ```
+
+**Available models:** `birefnet-lite` (best, MIT, ~224MB), `isnet-general-use` (great, Apache-2.0, ~176MB), `u2net` (default, Apache-2.0, ~176MB), `silueta` (balanced, ~44MB), `u2netp` (fast, ~4.7MB)
 
 ## Round-trip Editing Command
 
