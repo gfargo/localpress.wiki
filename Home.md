@@ -1,10 +1,10 @@
 > Local-first WordPress tooling.
 
-Welcome to the localpress documentation. This wiki serves as the main source of truth for using, configuring, and extending localpress.
+This wiki serves as the main source of truth for using, configuring, and extending `localpress`.
 
-## What is localpress?
+## What is localPress?
 
-localpress is a CLI tool that processes WordPress media on your local machine and syncs results back to a remote WordPress site via the REST API. No cloud SaaS, no recurring credits, no WordPress plugin required.
+localPress is a CLI tool that processes WordPress media on your local machine and syncs results back to a remote WordPress site via the REST API. No cloud SaaS, no recurring credits, no WordPress plugin required.
 
 ## Quick Start
 
