@@ -1,4 +1,4 @@
-> "Your laptop, your library."
+> Local-first WordPress tooling.
 
 Welcome to the localpress documentation. This wiki serves as the main source of truth for using, configuring, and extending localpress.
 
