@@ -1,4 +1,4 @@
-localpress has 20 commands organized into 6 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 21 commands organized into 7 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -181,7 +181,12 @@ localpress optimize 123 --profile hero
 
 # Open browser preview to adjust settings before applying
 localpress optimize 123 --preview
+
+# Replace in place AND regenerate WP thumbnails (slower but keeps thumbnails fresh)
+localpress optimize 123 --regenerate-thumbnails
 ```
+
+**Performance note:** Replace-in-place skips WordPress thumbnail regeneration by default (2-3x faster). If you want thumbnails rebuilt to match the new source, pass `--regenerate-thumbnails`, or run `localpress regenerate` separately for bulk regeneration.
 
 ### `convert`
 Format conversion (JPEG → WebP, PNG → AVIF).
@@ -265,6 +270,27 @@ localpress remove-bg 123 --rembg
 ```
 
 **Available models:** `birefnet-lite` (best, MIT, ~224MB), `isnet-general-use` (great, Apache-2.0, ~176MB), `u2net` (default, Apache-2.0, ~176MB), `silueta` (balanced, ~44MB), `u2netp` (fast, ~4.7MB)
+
+## Server-side Commands
+
+### `regenerate`
+Regenerate WordPress thumbnails via WP-CLI. Useful after bulk-optimizing without `--regenerate-thumbnails`, or after a theme change adds new image sizes.
+
+```bash
+# Regenerate specific attachments
+localpress regenerate 123 124 125
+
+# Bulk regeneration (dry-run by default)
+localpress regenerate --all
+
+# Execute bulk regeneration
+localpress regenerate --all --apply
+
+# Parallel execution
+localpress regenerate --all --apply --concurrency 4
+```
+
+Requires WP-CLI (SSH) — check availability with `localpress doctor`.
 
 ## Round-trip Editing Command
 

@@ -47,7 +47,36 @@ bun run build
 
 ```bash
 localpress --version
+localpress doctor
 ```
+
+`doctor` checks that everything is set up correctly, including image processing support.
+
+## Image Processing (sharp)
+
+localpress uses [sharp](https://sharp.pixelplumbing.com/) (libvips bindings) for image optimization, conversion, resizing, and background removal. It's a native module that can't be bundled into single-file binaries.
+
+**How it's installed depends on how you installed localpress:**
+
+| Install method | Sharp handling |
+|----------------|---------------|
+| Homebrew | Installed automatically via the formula (no action needed) |
+| Binary download | Prompted on first `optimize` call — answer "yes" to auto-install |
+| From source | Already in `node_modules` |
+
+If you ever see a "sharp is not installed" message, you can run:
+
+```bash
+# Auto-install via doctor
+localpress doctor --fix
+
+# Or manually
+bun install -g sharp
+# or:
+npm install -g sharp
+```
+
+localpress uses smart path discovery — sharp will be found automatically whether it's in Bun's global dir, npm's global, Homebrew, or Yarn's global.
 
 ## Enable Shell Completions (Optional)
 
