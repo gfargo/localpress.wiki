@@ -347,17 +347,24 @@ Detects Homebrew installations and suggests `brew upgrade localpress` instead of
 Generate shell completion scripts for tab-completion support.
 
 ```bash
-# Bash — add to ~/.bashrc or ~/.bash_profile
+# Bash — append to ~/.bashrc or ~/.bash_profile
 localpress completions bash >> ~/.bashrc
-# or eval on shell start:
-eval "$(localpress completions bash)"
 
-# Zsh — add to ~/.zshrc or place in fpath
-localpress completions zsh >> ~/.zshrc
+# Zsh — save to fpath directory (recommended)
+mkdir -p ~/.zsh/completions
+localpress completions zsh > ~/.zsh/completions/_localpress
+# Then ensure ~/.zshrc contains (before compinit):
+#   fpath=(~/.zsh/completions $fpath)
+#   autoload -Uz compinit && compinit
+
+# Zsh — alternative: eval in ~/.zshrc
+eval "$(localpress completions zsh)"
 
 # Fish — save to completions directory
 localpress completions fish > ~/.config/fish/completions/localpress.fish
 ```
+
+> **⚠️ Zsh note:** Do NOT append the zsh script directly to `~/.zshrc` with `>>`. The completion script uses zsh completion builtins (`_arguments`, `_describe`) that can only run inside the completion system. Use the fpath method or `eval` instead.
 
 Generates completions for all commands with subcommand-specific options, typed arguments (format choices, model names, sort fields), and shell-idiomatic patterns.
 
