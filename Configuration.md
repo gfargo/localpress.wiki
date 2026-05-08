@@ -25,9 +25,10 @@ Each WordPress site you connect creates:
       "appPassword": "xxxx xxxx xxxx xxxx xxxx xxxx",
       "ssh": {
         "host": "example.com",
+        "user": "deploy",
         "port": 22,
-        "username": "wpuser",
-        "privateKeyPath": "~/.ssh/id_rsa"
+        "wpPath": "/var/www/html",
+        "identityFile": "~/.ssh/id_ed25519"
       }
     },
     "staging": {
@@ -126,18 +127,41 @@ Defaults are used when options aren't explicitly provided.
 
 ## SSH Configuration (WP-CLI)
 
-For replace-in-place operations, localpress can use WP-CLI over SSH.
+For replace-in-place operations and other server-side capabilities, localpress can use WP-CLI over SSH.
 
-### Configure SSH
+See the full [WP-CLI SSH Setup](WP-CLI-SSH-Setup) guide for detailed instructions.
+
+### Configure SSH via init wizard
+
+The easiest way — the wizard prompts for all fields and tests the connection:
+
+```bash
+localpress init
+```
+
+### Configure SSH manually
+
 ```bash
 localpress config set sites.production.ssh.host example.com
-localpress config set sites.production.ssh.username wpuser
-localpress config set sites.production.ssh.privateKeyPath ~/.ssh/id_rsa
+localpress config set sites.production.ssh.user deploy
+localpress config set sites.production.ssh.port 22
+localpress config set sites.production.ssh.wpPath /var/www/html
+localpress config set sites.production.ssh.identityFile ~/.ssh/id_ed25519
 ```
+
+### SSH config fields
+
+| Field | Required | Default | Description |
+|---|---|---|---|
+| `host` | ✓ | — | SSH hostname or IP (not `user@host`) |
+| `user` | ✓ | — | SSH username on the server |
+| `port` | | `22` | SSH port |
+| `wpPath` | ✓ | — | Absolute path to WordPress root (where `wp-config.php` lives) |
+| `identityFile` | | ssh-agent | Path to SSH private key |
 
 ### Test SSH Connection
 ```bash
-localpress doctor --ssh
+localpress doctor
 ```
 
 ## Security Considerations
