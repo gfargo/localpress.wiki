@@ -1,4 +1,4 @@
-localpress has 18 commands organized into 5 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 20 commands organized into 6 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -100,7 +100,7 @@ localpress list --json
 > The interactive TUI (`-i`) renders inline image thumbnails in supported terminals (iTerm2, Warp, WezTerm, Kitty). Your last page and cursor position are remembered across sessions. Keyboard shortcuts: `↑↓`/`jk` navigate, `←→`/`nb` page, `/` search, `o` optimize, `O` optimize+preview, `r` remove-bg, `R` remove-bg+preview, `c` convert, `s` resize, `a` caption, `e` edit, `W` open in WP admin, `P` open in browser, `p` inline preview, `↵` details, `q` quit.
 
 ### `stats`
-Cumulative processing stats pulled from local SQLite — no network call required.
+Library health dashboard and cumulative processing stats — all from local SQLite, no network calls.
 
 ```bash
 # Show stats for the active site
@@ -113,7 +113,12 @@ localpress stats --all-sites
 localpress stats --json
 ```
 
-Output includes: files touched, operations succeeded/failed, total bytes saved (with % reduction), last run date, and a per-operation breakdown table showing counts, bytes saved, and average duration.
+Output includes:
+- **Library overview**: total attachments, total size, optimized/unoptimized counts with percentages
+- **Cumulative savings**: bytes saved, average compression ratio
+- **Format breakdown**: JPEG, PNG, WebP, AVIF counts with percentages
+- **Operation breakdown**: per-operation stats with average duration
+- **Recent operations**: grouped by date showing item counts and savings
 
 ### `show`
 Detailed metadata and processing history for a specific attachment.
@@ -314,6 +319,47 @@ localpress push ./optimized.webp --replace 123
 # Upload with specific title and alt text
 localpress push ./photo.jpg --title "Product Shot" --alt "Red product on white background"
 ```
+
+## Maintenance Commands
+
+### `update`
+Check for new versions and self-update the binary.
+
+```bash
+# Check for updates and prompt to install
+localpress update
+
+# Just check (exit 0 = up-to-date, exit 1 = update available)
+localpress update --check
+
+# Auto-install without prompting
+localpress update --yes
+```
+
+Detects Homebrew installations and suggests `brew upgrade localpress` instead of downloading directly. Downloads the correct binary for your platform and does an atomic swap.
+
+**JSON output:**
+```json
+{"currentVersion": "1.7.0", "latestVersion": "1.8.0", "updateAvailable": true, "downloadUrl": "...", "releaseUrl": "..."}
+```
+
+### `completions`
+Generate shell completion scripts for tab-completion support.
+
+```bash
+# Bash — add to ~/.bashrc or ~/.bash_profile
+localpress completions bash >> ~/.bashrc
+# or eval on shell start:
+eval "$(localpress completions bash)"
+
+# Zsh — add to ~/.zshrc or place in fpath
+localpress completions zsh >> ~/.zshrc
+
+# Fish — save to completions directory
+localpress completions fish > ~/.config/fish/completions/localpress.fish
+```
+
+Generates completions for all commands with subcommand-specific options, typed arguments (format choices, model names, sort fields), and shell-idiomatic patterns.
 
 ## Global Flags
 

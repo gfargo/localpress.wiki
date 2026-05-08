@@ -15,15 +15,19 @@ Download the latest binary from [GitHub Releases](https://github.com/gfargo/loca
 
 ```bash
 # macOS (Apple Silicon)
-curl -L https://github.com/gfargo/localpress/releases/download/v1.2.0/localpress-darwin-arm64 -o /usr/local/bin/localpress
+curl -L https://github.com/gfargo/localpress/releases/latest/download/localpress-darwin-arm64 -o /usr/local/bin/localpress
 chmod +x /usr/local/bin/localpress
 
 # macOS (Intel)
-curl -L https://github.com/gfargo/localpress/releases/download/v1.2.0/localpress-darwin-x64 -o /usr/local/bin/localpress
+curl -L https://github.com/gfargo/localpress/releases/latest/download/localpress-darwin-x64 -o /usr/local/bin/localpress
 chmod +x /usr/local/bin/localpress
 
-# Linux
-curl -L https://github.com/gfargo/localpress/releases/download/v1.2.0/localpress-linux-x64 -o /usr/local/bin/localpress
+# Linux (x64)
+curl -L https://github.com/gfargo/localpress/releases/latest/download/localpress-linux-x64 -o /usr/local/bin/localpress
+chmod +x /usr/local/bin/localpress
+
+# Linux (ARM64)
+curl -L https://github.com/gfargo/localpress/releases/latest/download/localpress-linux-arm64 -o /usr/local/bin/localpress
 chmod +x /usr/local/bin/localpress
 ```
 
@@ -43,7 +47,36 @@ bun run build
 
 ```bash
 localpress --version
-# Should output: localpress v1.2.0
+```
+
+## Enable Shell Completions (Optional)
+
+Tab completion makes localpress much faster to use:
+
+```bash
+# Bash
+localpress completions bash >> ~/.bashrc
+
+# Zsh
+localpress completions zsh >> ~/.zshrc
+
+# Fish
+localpress completions fish > ~/.config/fish/completions/localpress.fish
+```
+
+Restart your shell or source the config file to activate.
+
+## Keeping Up to Date
+
+```bash
+# Homebrew users
+brew upgrade localpress
+
+# Binary users — self-update in place
+localpress update
+
+# Just check if an update is available
+localpress update --check
 ```
 
 ## Connect Your First WordPress Site
