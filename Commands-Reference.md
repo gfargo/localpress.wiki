@@ -1,4 +1,4 @@
-localpress has 21 commands organized into 7 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 22 commands organized into 8 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -315,6 +315,50 @@ The `edit` command:
 3. Watches for file saves
 4. Automatically uploads each save back to WordPress
 5. Press Enter to stop watching
+
+## Automation Commands
+
+### `watch`
+Watch a local directory for new or changed image files and automatically push them to WordPress.
+
+```bash
+# Watch a directory, push new/changed images
+localpress watch ./assets/images
+
+# Watch with optimization (compress before uploading)
+localpress watch ./product-photos --optimize --quality 80
+
+# Watch and convert to WebP on upload
+localpress watch ./uploads --to webp
+
+# Watch with resize constraints
+localpress watch ./raw-photos --optimize --max-width 1920
+
+# Auto-delete from WordPress when local files are removed
+localpress watch ./media --delete
+
+# Custom debounce for slow editors
+localpress watch ./assets --debounce 1500
+```
+
+**Behavior:**
+- **New files** → uploaded as new attachments
+- **Changed files** → replaced in-place (WP-CLI) or uploaded as new (REST fallback)
+- **Deleted files** → warning logged (default); deleted from WP with `--delete`
+
+**How it works:**
+1. Watches for `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, `.gif`, `.svg` files
+2. Debounces writes (handles editors that do atomic save via temp file → rename)
+3. Computes SHA-256 hash — skips re-upload if content hasn't changed
+4. Persists file→attachment mappings in SQLite (survives restarts)
+5. Ctrl+C stops gracefully
+
+**JSON output** (with `--json`):
+```json
+{"event": "uploaded", "file": "hero.png", "attachmentId": 847, "sizeBytes": 142301}
+{"event": "replaced", "file": "logo.webp", "attachmentId": 123, "sizeBytes": 8420}
+{"event": "file-removed", "file": "old.jpg", "attachmentId": 456, "note": "WordPress attachment not deleted (pass --delete to enable)"}
+```
 
 ## Low-level Commands
 
