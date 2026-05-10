@@ -1,4 +1,4 @@
-localpress has 22 commands organized into 8 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 24 commands organized into 8 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -361,6 +361,121 @@ localpress watch ./assets --debounce 1500
 ```
 
 ## Low-level Commands
+
+### `export`
+Export the full media library (or a filtered subset) as a ZIP archive or directory, preserving the WP uploads directory structure. Includes a `manifest.json` with full metadata for round-trip re-import.
+
+```bash
+# Export everything as a ZIP
+localpress export --all --to ./backup-2026-05.zip
+
+# Export unoptimized images to a directory
+localpress export --unoptimized --to ./to-process/
+
+# Export specific attachments
+localpress export 123 456 789 --to ./selected.zip
+
+# Export only JPEGs uploaded since January
+localpress export --all --type image/jpeg --since 2026-01-01 --to ./jpegs/
+
+# Export large images (>2MB) with all thumbnail variants
+localpress export --all --larger-than 2097152 --include-sizes --to ./large-images/
+
+# Flat export (no year/month subdirectories)
+localpress export --all --flat --to ./flat-backup/
+
+# Dry run — see what would be exported
+localpress export --all --dry-run
+```
+
+**Output structure (directory mode):**
+```
+backup/
+├── manifest.json          # Metadata for all exported items
+├── 2026/
+│   ├── 01/
+│   │   ├── hero.jpg
+│   │   └── logo.png
+│   └── 05/
+│       └── product-shot.webp
+└── 2025/
+    └── 12/
+        └── banner.avif
+```
+
+**Manifest format:**
+```json
+{
+  "version": 1,
+  "site": "production",
+  "siteUrl": "https://example.com",
+  "exportedAt": "2026-05-10T12:00:00.000Z",
+  "items": [
+    {
+      "id": 123,
+      "filename": "hero.jpg",
+      "relativePath": "2026/01/hero.jpg",
+      "url": "https://example.com/wp-content/uploads/2026/01/hero.jpg",
+      "mimeType": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 245760,
+      "altText": "Hero banner",
+      "title": "Hero Image",
+      "sha256": "abc123..."
+    }
+  ],
+  "totalBytes": 245760
+}
+```
+
+### `import`
+Bulk import local files or directories into the WordPress media library, with optional optimization on upload. Reads manifest metadata from a previous `export` for seamless round-trip workflows.
+
+```bash
+# Import a directory of product photos with optimization
+localpress import ./product-photos/ --optimize --to webp
+
+# Import a previous export, preserving metadata (alt, title, caption)
+localpress import ./migration-export/ --preserve-ids
+
+# Import a ZIP from a previous export
+localpress import ./backup-2026-05.zip --preserve-ids
+
+# Import with resize constraints
+localpress import ./raw-photos/ --optimize --max-width 1920 --max-height 1080
+
+# Import and attach all items to a specific post
+localpress import ./gallery/ --post 456
+
+# Import with custom quality and metadata stripping
+localpress import ./photos/ --optimize --quality 75 --strip-metadata
+
+# Import with custom title and alt text defaults
+localpress import ./icons/ --title "App Icon" --alt "Application icon"
+
+# Dry run — see what would be imported
+localpress import ./photos/ --dry-run
+```
+
+**Supported file types:** `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, `.gif`, `.svg`
+
+**Concurrency:** Uploads run in parallel (default: CPU cores - 1). Override with `--concurrency`.
+
+**JSON output** (with `--json`):
+```json
+{
+  "action": "imported",
+  "site": "production",
+  "imported": 42,
+  "failures": 1,
+  "totalUploadedBytes": 12582912,
+  "totalOriginalBytes": 25165824,
+  "items": [
+    {"file": "hero.jpg", "attachmentId": 847, "filename": "hero.jpg", "sizeBytes": 142301, "optimized": true, "originalSize": 524288}
+  ]
+}
+```
 
 ### `pull`
 Download attachments to local disk.

@@ -169,6 +169,8 @@ localpress remove-bg 123
 ## Next Steps
 
 - Learn about all available commands: `localpress --help`
+- Export your library for backup: `localpress export --all --to ./backup.zip`
+- Bulk import images: `localpress import ./photos/ --optimize --to webp`
 - Set up named optimization profiles: See [Configuration](./Configuration)
 - Integrate with AI agents: See [AI Agent Integration](./AI-Agent-Integration)
 - Automate with bulk operations: See [Commands Reference](./Commands-Reference)

@@ -190,6 +190,20 @@ Config files are created with `0600` permissions (owner read/write only).
 
 ## Migration
 
+### Export & Import
+
+The fastest way to migrate media between sites:
+
+```bash
+# Export from production
+localpress export --all --to ./migration.zip --site production
+
+# Import into staging with optimization
+localpress import ./migration.zip --optimize --to webp --preserve-ids --site staging
+```
+
+The `--preserve-ids` flag reads the manifest from a previous export to restore alt text, titles, captions, and descriptions on the new site.
+
 ### Backup Config
 ```bash
 cp ~/.config/localpress/config.json ~/backup/localpress-config.json
