@@ -19,6 +19,7 @@ localPress is a CLI tool that processes WordPress media on your local machine an
 - **WordPress integration**: Works via Application Passwords (built into WP core)
 - **Idempotent operations**: Safe to run repeatedly
 - **Always undoable**: Every destructive op is snapshotted locally and reversible via `localpress undo`
+- **Vision AI built in**: Local Ollama vision model generates alt text, titles, descriptions, tags, and content-type classification
 - **AI agent ready**: First-party MCP server + companion markdown skill
 
 ## Documentation Sections
