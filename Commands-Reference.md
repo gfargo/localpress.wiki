@@ -1,4 +1,4 @@
-localpress has 24 commands organized into 8 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 25 commands organized into 9 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -564,6 +564,31 @@ localpress completions fish > ~/.config/fish/completions/localpress.fish
 > **⚠️ Zsh note:** Do NOT append the zsh script directly to `~/.zshrc` with `>>`. The completion script uses zsh completion builtins (`_arguments`, `_describe`) that can only run inside the completion system. Use the fpath method or `eval` instead.
 
 Generates completions for all commands with subcommand-specific options, typed arguments (format choices, model names, sort fields), and shell-idiomatic patterns.
+
+## MCP Server Command
+
+### `mcp`
+Run as a Model Context Protocol server over stdio. Spawned by an MCP host (Claude Desktop, Cursor, Claude Code, etc.) — not designed for direct human invocation.
+
+```bash
+# Boot the MCP server (waits on stdin for JSON-RPC messages)
+localpress mcp
+```
+
+Exposes 20 tools and 3 resources covering setup, discovery, processing, and library ops. See the dedicated [MCP Setup](./MCP-Setup) guide for full host configuration instructions and the tool reference.
+
+**Host config example (Claude Desktop):**
+
+```jsonc
+{
+  "mcpServers": {
+    "localpress": {
+      "command": "localpress",
+      "args": ["mcp"]
+    }
+  }
+}
+```
 
 ## Global Flags
 

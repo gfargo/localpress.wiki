@@ -26,6 +26,7 @@ localPress is a CLI tool that processes WordPress media on your local machine an
 - **[Commands Reference](./Commands-Reference)** - Complete CLI command documentation
 - **[Configuration](./Configuration)** - Config files, profiles, and site management
 - **[AI Agent Integration](./AI-Agent-Integration)** - Using localpress with Claude Desktop, Cursor, etc.
+- **[MCP Setup](./MCP-Setup)** - First-party Model Context Protocol server for agentic workflows
 - **[Advanced Usage](./Advanced-Usage)** - Bulk operations, automation, workflows
 - **[Troubleshooting](./Troubleshooting)** - Common issues and solutions
 - **[Development](./Development)** - Contributing, building from source, architecture
