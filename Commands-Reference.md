@@ -1,4 +1,4 @@
-localpress has 30 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 32 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -275,8 +275,40 @@ localpress delete 123 --json
 
 The default behavior moves attachments to the WordPress trash (recoverable from the admin). Pass `--force` to skip trash and permanently delete the attachment + file. Either way, the time-machine captures a binary snapshot of the file bytes first, so `localpress undo --apply` can re-upload the file (as a new attachment ID — references will need to be rewritten manually if you want them restored).
 
+### `title`
+AI-generated short title (3-7 word noun phrase) written to the WP `post_title` field. Companion to `caption`/`describe` — same Ollama vision model, same pre-flight check, same time-machine snapshot.
+
+```bash
+# Title specific attachments
+localpress title 123 124
+
+# Bulk: only items whose title looks auto-generated (Screenshot-…, IMG_…, DSC_…)
+localpress title --missing-title --apply
+
+# Title every image (dry-run unless --apply)
+localpress title --all --apply
+
+# In a specific language
+localpress title 123 --language Spanish
+
+# Override with an explicit model
+localpress title 123 --model llama3.2-vision:11b
+```
+
+The `--missing-title` filter detects machine-generated WP titles via simple heuristics: `Screenshot-…`, `IMG_…`, `DSC_…`, hex hashes, `untitled`, bare numbers.
+
+### `describe`
+AI-generated 2-3 sentence description for galleries and attachment-page SEO. Writes to the WP description field.
+
+```bash
+localpress describe 123 124
+localpress describe --missing-description --apply
+localpress describe --all --apply
+localpress describe 123 --language French
+```
+
 ### `metadata`
-Directly set/edit attachment metadata. Use this when you already have the alt text (or title/caption/description) and don't need AI generation — `caption` is for the AI path.
+Directly set/edit attachment metadata. Use this when you already have the alt text (or title/caption/description) and don't need AI generation — `caption`/`title`/`describe` are for the AI paths.
 
 ```bash
 # Set alt text on one attachment
