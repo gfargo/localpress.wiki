@@ -88,7 +88,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 
 ## What's available
 
-### Tools (20)
+### Tools (24)
 
 | Category | Tool | Description |
 | --- | --- | --- |
@@ -114,14 +114,19 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 | Library ops | `regenerate` | Regenerate WP thumbnails |
 | Library ops | `export` | Export media to ZIP/directory |
 | Library ops | `import` | Bulk import local files |
+| Time-machine | `history_list` | Browse sessions and snapshots |
+| Time-machine | `history_show` | Show session or snapshot details |
+| Time-machine | `undo` | Restore from snapshot(s); dry-run unless apply=true |
+| Time-machine | `history_prune` | Apply retention policy |
 
-### Resources (3)
+### Resources (4)
 
 | URI | Contents |
 | --- | --- |
 | `localpress://sites` | All configured sites + active site marker |
 | `localpress://stats` | Cumulative processing stats for the active site |
 | `localpress://capabilities` | Backend capability matrix (which adapters are available, what each can do) |
+| `localpress://history` | Time-machine archive: recent sessions, snapshot count, storage used, retention status |
 
 ## How it works
 

@@ -1,4 +1,4 @@
-localpress has 25 commands organized into 9 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 27 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -564,6 +564,49 @@ localpress completions fish > ~/.config/fish/completions/localpress.fish
 > **⚠️ Zsh note:** Do NOT append the zsh script directly to `~/.zshrc` with `>>`. The completion script uses zsh completion builtins (`_arguments`, `_describe`) that can only run inside the completion system. Use the fpath method or `eval` instead.
 
 Generates completions for all commands with subcommand-specific options, typed arguments (format choices, model names, sort fields), and shell-idiomatic patterns.
+
+## Time-Machine Commands
+
+See the [History & Undo](./History-And-Undo) guide for the full story; quick reference below.
+
+### `history`
+Browse the local snapshot archive — every destructive op is snapshotted before WP mutates.
+
+```bash
+# List recent sessions
+localpress history
+
+# Filter
+localpress history --session a1b2c3d4
+localpress history --attachment 123
+localpress history --operation optimize
+
+# Interactive TUI browser
+localpress history -i
+
+# Subcommands
+localpress history show <session-prefix-or-snapshot-id>
+localpress history prune [--max-size N] [--older-than DAYS] [--max-sessions N]
+localpress history clear --yes
+```
+
+### `undo`
+Restore from snapshot(s). Defaults to the last session and runs as a dry-run unless `--apply` is passed. Single-target modes execute immediately.
+
+```bash
+# Dry-run preview of restoring the last session
+localpress undo
+
+# Execute
+localpress undo --apply
+
+# Restore a specific session
+localpress undo a1b2c3d4 --apply
+
+# Single-target (executes immediately)
+localpress undo --snapshot 42
+localpress undo --attachment 123
+```
 
 ## MCP Server Command
 
