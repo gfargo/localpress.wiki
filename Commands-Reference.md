@@ -1,4 +1,4 @@
-localpress has 27 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 28 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -254,6 +254,25 @@ localpress caption --list-models
 **Recommended models:** `moondream` (~1.7 GB, fast), `llava` (~4.7 GB, higher quality)
 
 **Language support:** The `--language` flag instructs the model to generate alt text in the specified language. Works with any language the model supports (e.g. Spanish, French, German, Japanese, Chinese).
+
+### `metadata`
+Directly set/edit attachment metadata. Use this when you already have the alt text (or title/caption/description) and don't need AI generation — `caption` is for the AI path.
+
+```bash
+# Set alt text on one attachment
+localpress metadata 123 --alt-text "Screenshot of the dashboard"
+
+# Set multiple fields at once
+localpress metadata 123 --alt-text "..." --title "..." --caption "..." --description "..."
+
+# Bulk: apply the same metadata to multiple IDs
+localpress metadata 123 124 125 --alt-text "Product photo on white"
+
+# JSON output
+localpress metadata 123 --alt-text "..." --json
+```
+
+At least one of `--alt-text`, `--title`, `--caption`, or `--description` is required. Items whose incoming fields all match the current values are skipped. Each write captures a metadata-only snapshot so `localpress undo` can restore the previous values.
 
 ### `remove-bg`
 AI background removal using local ONNX Runtime.

@@ -88,7 +88,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 
 ## What's available
 
-### Tools (24)
+### Tools (25)
 
 | Category | Tool | Description |
 | --- | --- | --- |
@@ -109,6 +109,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 | Processing | `resize` | Resize with max-width/max-height |
 | Processing | `remove_bg` | Remove background (local AI) |
 | Processing | `caption` | Generate alt text (Ollama) |
+| Processing | `update_metadata` | Directly set alt-text/title/caption/description (no AI) |
 | Library ops | `pull` | Download attachments |
 | Library ops | `push` | Upload a local file |
 | Library ops | `regenerate` | Regenerate WP thumbnails |
