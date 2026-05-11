@@ -182,11 +182,11 @@ localpress optimize 123 --profile hero
 # Open browser preview to adjust settings before applying
 localpress optimize 123 --preview
 
-# Replace in place AND regenerate WP thumbnails (slower but keeps thumbnails fresh)
+# Replace in place AND regenerate WP thumbnails (for same-format optimizations)
 localpress optimize 123 --regenerate-thumbnails
 ```
 
-**Performance note:** Replace-in-place skips WordPress thumbnail regeneration by default (2-3x faster). If you want thumbnails rebuilt to match the new source, pass `--regenerate-thumbnails`, or run `localpress regenerate` separately for bulk regeneration.
+**Thumbnail regeneration:** When the format changes (e.g., `--to webp`), thumbnails are **always regenerated automatically** — old-format thumbnails are deleted and fresh ones are created from the new source. For same-format optimizations (e.g., compressing a JPEG without converting), thumbnails are skipped by default for speed. Pass `--regenerate-thumbnails` to force regeneration, or run `localpress regenerate` separately for bulk regeneration.
 
 ### `convert`
 Format conversion (JPEG → WebP, PNG → AVIF).
