@@ -121,9 +121,14 @@ localpress config set defaults.format webp
 
 # Set default concurrency
 localpress config set defaults.concurrency 4
+
+# Set the default Ollama vision model for `caption`
+# (works around `moondream` being the built-in default when you've pulled
+# a different vision model)
+localpress config set defaults.captionModel llava-llama3:latest
 ```
 
-Defaults are used when options aren't explicitly provided.
+Defaults are used when options aren't explicitly provided. For `caption`, the resolution order is `--model <flag>` > `config.defaults.captionModel` > the built-in default (`moondream`).
 
 ## SSH Configuration (WP-CLI)
 
