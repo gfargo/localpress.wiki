@@ -1,4 +1,4 @@
-localpress has 33 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 34 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -320,6 +320,25 @@ A metadata-only snapshot is captured before each rename so `localpress undo` can
 
 ### `describe`
 AI-generated 2-3 sentence description for galleries and attachment-page SEO. Writes to the WP description field.
+
+### `classify`
+Detect image type — `screenshot | photo | illustration | diagram` — via the Ollama vision model. Cached locally so `optimize` can pick smarter format defaults.
+
+```bash
+# Classify specific attachments
+localpress classify 123 124 125
+
+# JSON
+localpress classify 123 --json
+# → {"classified":1,"failures":0,"results":[{"id":123,"classification":"screenshot",…}]}
+```
+
+When classification has been run on an attachment, `optimize` (called without an explicit `--to` and without a profile that sets a format) uses it:
+
+- `screenshot` or `diagram` → defaults to **PNG** (preserves crisp text edges)
+- `photo` or `illustration` → defaults to **WebP** (best photographic compression)
+
+Explicit `--to <format>` or profile values always win.
 
 ```bash
 localpress describe 123 124
