@@ -88,7 +88,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 
 ## What's available
 
-### Tools (31)
+### Tools (32)
 
 | Category | Tool | Description |
 | --- | --- | --- |
@@ -113,6 +113,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 | Processing | `generate_description` | Generate 2-3 sentence description (Ollama) |
 | Processing | `update_metadata` | Directly set alt-text/title/caption/description (no AI) |
 | Processing | `classify` | Detect image type (screenshot/photo/…); cached for smarter optimize defaults |
+| Processing | `tag` | Generate 3-6 short tags; appends to caption as `[tags: …]` block |
 | Library ops | `pull` | Download attachments |
 | Library ops | `push` | Upload a local file |
 | Library ops | `delete` | Delete attachments (default to trash; `force: true` for permanent) |

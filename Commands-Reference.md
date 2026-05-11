@@ -1,4 +1,4 @@
-localpress has 34 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 35 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -320,6 +320,21 @@ A metadata-only snapshot is captured before each rename so `localpress undo` can
 
 ### `describe`
 AI-generated 2-3 sentence description for galleries and attachment-page SEO. Writes to the WP description field.
+
+### `tag`
+AI-generated tags (3-6 short labels) written to the attachment caption as a `[tags: tag1, tag2, …]` block.
+
+```bash
+localpress tag 123 124
+
+# Bulk: only items without an existing [tags: …] block
+localpress tag --missing-tags --apply
+
+# Replace existing tags
+localpress tag 123 --overwrite
+```
+
+The tag block is appended to the existing caption rather than replacing it — so user-written captions stay intact. This approach doesn't require WP attachment taxonomies to be registered (which most plugins disable by default), making it work on any WordPress install.
 
 ### `classify`
 Detect image type — `screenshot | photo | illustration | diagram` — via the Ollama vision model. Cached locally so `optimize` can pick smarter format defaults.
