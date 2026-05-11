@@ -1,4 +1,4 @@
-localpress has 35 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 36 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -325,6 +325,30 @@ A metadata-only snapshot is captured before each rename so `localpress undo` can
 
 ### `describe`
 AI-generated 2-3 sentence description for galleries and attachment-page SEO. Writes to the WP description field.
+
+### `vision`
+Unified workflow — generate all AI metadata fields (alt, title, description, tags, classify) for one or more attachments in a single pass.
+
+```bash
+# Print-only (default): see what would be generated
+localpress vision 123
+
+# Write all fields to WP
+localpress vision 123 --apply
+
+# Subset of fields
+localpress vision 123 --fields alt,title --apply
+
+# Skip fields that already have values (default); pass --overwrite to replace
+localpress vision 123 --apply --overwrite
+
+# Multiple attachments
+localpress vision 123 124 125 --apply
+```
+
+This is a per-attachment workflow (N Ollama calls per image, one per field), not a bulk-the-whole-library workflow — use the dedicated commands (`caption`, `title`, `describe`, `tag`, `classify`) with their `--missing-*` filters for library-wide passes.
+
+When `vision` writes a classification, it's cached in the same place `classify` writes — so subsequent `optimize` calls on the same attachment will pick the smarter format default.
 
 ### `tag`
 AI-generated tags (3-6 short labels) written to the attachment caption as a `[tags: tag1, tag2, …]` block.
