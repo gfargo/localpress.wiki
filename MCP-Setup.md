@@ -154,6 +154,16 @@ Every tool accepts an optional `site` argument. When omitted, the active site fr
 { "name": "list", "arguments": { "site": "production", "unoptimized": true } }
 ```
 
+## Parallelism
+
+Bulk tools (`optimize`, `convert`, `resize`, `remove_bg`, `caption`, `export`, `import`) accept an optional `concurrency` field. Without it, the CLI defaults to CPU count − 1. Set it explicitly for large libraries:
+
+```jsonc
+{ "name": "caption", "arguments": { "missingAlt": true, "apply": true, "concurrency": 4 } }
+```
+
+Bulk captioning ~300 images at ~6-18s each drops from 30-90 minutes serially to ~8-23 minutes at concurrency=4.
+
 ## Safe-by-default for bulk operations
 
 Tools that accept `unoptimized: true` or `all: true` (`optimize`, `convert`, `resize`, `caption`, `remove_bg`) mirror the CLI's safe-by-default behavior: they dry-run unless `apply: true` is also passed. Explicit `ids` execute immediately.
