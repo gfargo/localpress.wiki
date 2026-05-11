@@ -74,6 +74,10 @@ localpress list
 # List unoptimized images only
 localpress list --unoptimized
 
+# Free-text search across filename and title
+localpress list --search hero
+localpress list --search "logo" --type image/png
+
 # List large images (>1MB)
 localpress list --larger-than 1048576
 
