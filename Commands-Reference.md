@@ -1,4 +1,4 @@
-localpress has 28 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 29 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -254,6 +254,22 @@ localpress caption --list-models
 **Recommended models:** `moondream` (~1.7 GB, fast), `llava` (~4.7 GB, higher quality)
 
 **Language support:** The `--language` flag instructs the model to generate alt text in the specified language. Works with any language the model supports (e.g. Spanish, French, German, Japanese, Chinese).
+
+### `delete`
+Remove attachment(s) from WordPress. Captures undo snapshots first.
+
+```bash
+# Move to trash (default — recoverable from WP admin)
+localpress delete 123 124 125
+
+# Permanently delete (skip trash)
+localpress delete 123 --force
+
+# JSON output
+localpress delete 123 --json
+```
+
+The default behavior moves attachments to the WordPress trash (recoverable from the admin). Pass `--force` to skip trash and permanently delete the attachment + file. Either way, the time-machine captures a binary snapshot of the file bytes first, so `localpress undo --apply` can re-upload the file (as a new attachment ID — references will need to be rewritten manually if you want them restored).
 
 ### `metadata`
 Directly set/edit attachment metadata. Use this when you already have the alt text (or title/caption/description) and don't need AI generation — `caption` is for the AI path.
