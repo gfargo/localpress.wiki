@@ -88,7 +88,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 
 ## What's available
 
-### Tools (26)
+### Tools (27)
 
 | Category | Tool | Description |
 | --- | --- | --- |
@@ -120,6 +120,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 | Time-machine | `history_show` | Show session or snapshot details |
 | Time-machine | `undo` | Restore from snapshot(s); dry-run unless apply=true |
 | Time-machine | `history_prune` | Apply retention policy |
+| Automation | `watch_status` | Report watcher orchestration state (historical mappings) |
 
 ### Resources (4)
 
