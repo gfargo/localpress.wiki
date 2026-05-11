@@ -228,8 +228,18 @@ localpress caption 123 124
 # Bulk-caption all images with no alt text
 localpress caption --missing-alt
 
+# Caption all images in the library (dry-run by default)
+localpress caption --all
+
+# Execute the bulk caption run
+localpress caption --missing-alt --apply
+
 # Preview without writing to WordPress
 localpress caption --missing-alt --dry-run
+
+# Generate alt text in a specific language
+localpress caption 123 --language Spanish
+localpress caption --missing-alt --language French --apply
 
 # Replace existing alt text
 localpress caption 123 --overwrite
@@ -242,6 +252,8 @@ localpress caption --list-models
 ```
 
 **Recommended models:** `moondream` (~1.7 GB, fast), `llava` (~4.7 GB, higher quality)
+
+**Language support:** The `--language` flag instructs the model to generate alt text in the specified language. Works with any language the model supports (e.g. Spanish, French, German, Japanese, Chinese).
 
 ### `remove-bg`
 AI background removal using local ONNX Runtime.

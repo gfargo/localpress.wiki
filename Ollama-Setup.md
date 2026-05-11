@@ -58,8 +58,18 @@ ollama pull moondream
 # Caption a specific attachment
 localpress caption 123
 
-# Caption all images missing alt text (bulk)
+# Caption all images missing alt text (dry-run by default)
 localpress caption --missing-alt
+
+# Execute the bulk caption run
+localpress caption --missing-alt --apply
+
+# Caption all images in the library
+localpress caption --all --apply
+
+# Generate alt text in a specific language
+localpress caption 123 --language Spanish
+localpress caption --missing-alt --language French --apply
 
 # Preview without writing to WordPress
 localpress caption --missing-alt --dry-run
