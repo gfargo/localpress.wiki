@@ -147,6 +147,7 @@ localpress audit --json
 ```
 
 **Available audit checks:**
+
 - `--unoptimized`: Images never processed by localpress
 - `--large`: Images over a size threshold (default 1MB)
 - `--missing-alt`: Images without alt text
@@ -154,6 +155,10 @@ localpress audit --json
 - `--duplicates`: Perceptually identical images via dHash
 - `--broken-refs`: Attachment URLs that 404
 - `--orphans`: Files on disk with no DB record (requires WP-CLI)
+- `--quality`: Blurry / low-contrast / poorly-composed images (Ollama vision; slow, ~10s/image, requires explicit opt-in)
+- `--ocr-text <term>`: Images that visually contain the supplied text — useful for finding screenshots referencing a topic (Ollama vision; slow, requires explicit opt-in)
+
+`--quality` and `--ocr-text` are **not** included in the default "run all checks" behavior because each calls the Ollama vision model per image (~10s each). They must be requested explicitly.
 
 ### `references`
 Find every post/page that uses an attachment.
