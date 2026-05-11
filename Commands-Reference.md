@@ -1,4 +1,4 @@
-localpress has 32 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 33 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -296,6 +296,27 @@ localpress title 123 --model llama3.2-vision:11b
 ```
 
 The `--missing-title` filter detects machine-generated WP titles via simple heuristics: `Screenshot-…`, `IMG_…`, `DSC_…`, hex hashes, `untitled`, bare numbers.
+
+### `rename`
+Rename attachment slugs (WordPress permalinks). Two modes:
+
+```bash
+# AI-generate the new name via Ollama vision, then slugify it
+localpress rename 123 --smart
+
+# Use an explicit name (slugified for you)
+localpress rename 123 --to "Terminal command output"
+
+# Multiple IDs
+localpress rename 123 124 125 --smart
+
+# Dry-run first
+localpress rename 123 --smart --dry-run
+```
+
+The rename updates the WP slug (`post_name`), which controls the attachment's permalink (`/?attachment=slug`). It does **not** rename the underlying file on disk — that requires WP-CLI plus filesystem operations and is not yet supported. The visible filename in your media library is unaffected.
+
+A metadata-only snapshot is captured before each rename so `localpress undo` can roll it back.
 
 ### `describe`
 AI-generated 2-3 sentence description for galleries and attachment-page SEO. Writes to the WP description field.

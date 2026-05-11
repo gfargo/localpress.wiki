@@ -88,7 +88,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 
 ## What's available
 
-### Tools (29)
+### Tools (30)
 
 | Category | Tool | Description |
 | --- | --- | --- |
@@ -115,6 +115,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 | Library ops | `pull` | Download attachments |
 | Library ops | `push` | Upload a local file |
 | Library ops | `delete` | Delete attachments (default to trash; `force: true` for permanent) |
+| Library ops | `rename` | Rename attachment slug (permalink); `smart: true` for vision-generated, `to: '<name>'` for explicit |
 | Library ops | `regenerate` | Regenerate WP thumbnails |
 | Library ops | `export` | Export media to ZIP/directory |
 | Library ops | `import` | Bulk import local files |
