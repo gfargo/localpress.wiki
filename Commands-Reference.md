@@ -1,4 +1,4 @@
-localpress has 36 commands organized into 10 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
+localpress has 38 commands organized into 12 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
 ## Setup Commands
 
@@ -526,6 +526,114 @@ localpress watch ./assets --debounce 1500
 {"event": "replaced", "file": "logo.webp", "attachmentId": 123, "sizeBytes": 8420}
 {"event": "file-removed", "file": "old.jpg", "attachmentId": 456, "note": "WordPress attachment not deleted (pass --delete to enable)"}
 ```
+
+## Content Management Commands
+
+### `posts list`
+List WordPress posts or pages with filters.
+
+```bash
+# List published posts
+localpress posts list
+
+# List draft pages
+localpress posts list --type page --status draft
+
+# Search posts
+localpress posts list --search "tutorial"
+
+# List custom post type
+localpress posts list --type portfolio
+
+# Paginate
+localpress posts list --page 2 --per-page 50
+```
+
+### `posts show`
+Show full details for a post or page.
+
+```bash
+localpress posts show 456
+localpress posts show 789 --type page
+```
+
+### `posts create`
+Create a new post or page.
+
+```bash
+# Create a draft post
+localpress posts create --title "New Tutorial" --status draft
+
+# Create from a file
+localpress posts create --title "Guide" --content-file ./guide.html --status publish
+
+# Create with featured image and categories
+localpress posts create --title "Product Launch" --featured-image 2189 --category 5,12
+
+# Create a page
+localpress posts create --title "About Us" --type page --content "<p>We are...</p>"
+
+# Create a custom post type
+localpress posts create --title "My Portfolio Item" --type portfolio
+```
+
+### `posts update`
+Update an existing post or page.
+
+```bash
+# Change status to published
+localpress posts update 456 --status publish
+
+# Update title and content
+localpress posts update 456 --title "Updated Title" --content-file ./new-content.html
+
+# Set featured image
+localpress posts update 456 --featured-image 2189
+```
+
+### `posts delete`
+Trash or permanently delete a post/page.
+
+```bash
+# Move to trash
+localpress posts delete 456
+
+# Permanently delete
+localpress posts delete 456 --force
+
+# Delete a page
+localpress posts delete 789 --type page --force
+```
+
+**Custom post types:** All posts commands accept any post type slug registered with `show_in_rest` — not just `post` and `page`. Use `--type portfolio`, `--type event`, `--type product`, etc.
+
+## Accessibility Commands
+
+### `a11y`
+WCAG accessibility audit for post and page content.
+
+```bash
+# Audit all published posts and pages
+localpress a11y
+
+# Audit only pages
+localpress a11y --type page
+
+# Audit a specific post
+localpress a11y --id 456
+
+# Limit to 50 posts
+localpress a11y --limit 50
+
+# JSON output for agents
+localpress a11y --json
+```
+
+**Checks performed:**
+- **Heading hierarchy** — skipped levels (h1 → h3 without h2), multiple h1 elements
+- **Generic link text** — "click here", "read more", "here", "link" (not descriptive)
+- **Missing img alt** — `<img>` tags in content without alt attributes
+- **Empty links** — `<a>` tags with no text content and no aria-label
 
 ## Low-level Commands
 
