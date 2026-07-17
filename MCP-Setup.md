@@ -1,6 +1,6 @@
-> Connect localpress to an MCP host (Claude Desktop, Cursor, Claude Code, VS Code) and let an AI agent drive your media library directly.
+> Connect localpress to an MCP host (Claude Desktop, Cursor, Claude Code, VS Code, Kiro) and let an AI agent drive your media library directly.
 
-`localpress mcp` is a stdio [Model Context Protocol](https://modelcontextprotocol.io) server. It exposes 20 typed tools and 3 resources, all backed by the same engine the CLI uses. Same binary, new entrypoint — no daemon, no hosting, no separate config.
+`localpress mcp` is a stdio [Model Context Protocol](https://modelcontextprotocol.io) server. It exposes 47+ typed tools and 4 resources, all backed by the same engine the CLI uses. Same binary, new entrypoint — no daemon, no hosting, no separate config.
 
 ## What you get
 
@@ -74,6 +74,24 @@ Edit `~/.cursor/mcp.json`:
 
 Add to `.vscode/mcp.json` in your workspace, or to user settings depending on your MCP-aware extension. The structure mirrors the configs above.
 
+### Kiro
+
+Add a workspace-scoped `.kiro/settings/mcp.json`:
+
+```jsonc
+{
+  "mcpServers": {
+    "localpress": {
+      "command": "localpress",
+      "args": ["mcp"],
+      "autoApprove": ["sites_list", "doctor", "list", "stats", "show", "audit", "site_briefing"]
+    }
+  }
+}
+```
+
+`autoApprove` lists read-only tools Kiro can call without a per-call confirmation prompt — useful for the discovery/audit tools you'll call constantly. Leave it off (or trim it down) for anything that writes to WordPress. WordPress credentials live in localpress's own config (`localpress init`), never in this file.
+
 ### Anything else
 
 Any MCP host that supports stdio servers works. The invocation is always `localpress mcp` with no further arguments.
@@ -88,7 +106,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 
 ## What's available
 
-### Tools (33)
+### Tools (47+)
 
 | Category | Tool | Description |
 | --- | --- | --- |
@@ -97,6 +115,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 | Setup | `sites_add` | Add a new site non-interactively |
 | Setup | `sites_remove` | Remove a site |
 | Setup | `doctor` | Show backend capabilities |
+| Setup | `health_check` | Combined connection check + stats + missing-alt count in one call |
 | Setup | `config_get` / `config_set` | Read/write config values |
 | Setup | `config_list_profiles` / `config_get_profile` / `config_set_profile` | Manage optimization profiles |
 | Discovery | `list` | List media items (filters compose) |
@@ -104,6 +123,14 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 | Discovery | `stats` | Cumulative processing stats |
 | Discovery | `audit` | Find issues in the library |
 | Discovery | `references` | Find where an attachment is used |
+| Discovery | `search_by_url` | Resolve a WordPress media URL to its attachment details |
+| Discovery | `site_briefing` | Aggregated site health digest (unoptimized/missing-alt/broken-refs/orphans/a11y) plus a local-Ollama plain-English narrative. Cached per-site; `fresh: true` forces a live re-scan |
+| Content | `posts_list` | List posts/pages (any post type) |
+| Content | `posts_show` | Show full post/page details |
+| Content | `posts_create` | Create a post/page (draft by default) |
+| Content | `posts_update` | Update an existing post/page |
+| Content | `posts_delete` | Trash or permanently delete a post/page |
+| Accessibility | `a11y_audit` | WCAG check: heading hierarchy, generic link text, missing img alt, empty links |
 | Processing | `optimize` | Compress images |
 | Processing | `convert` | Convert format (webp, avif, jpeg, png) |
 | Processing | `resize` | Resize with max-width/max-height |

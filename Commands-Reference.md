@@ -168,6 +168,25 @@ localpress references 123
 # Shows where attachment 123 is used
 ```
 
+### `briefing`
+Aggregated site health digest — "what does my site need today?" in one call. Rolls up unoptimized images, missing alt text, broken content references, orphaned media, and accessibility issues into a structured summary, plus a plain-English narrative synthesized by a local Ollama text pass.
+
+```bash
+# Cached briefing (fast) — reads the last generated result if one exists
+localpress briefing
+
+# Force a live re-scan and refresh the cache
+localpress briefing --fresh
+
+# Use a specific Ollama model for the narrative pass
+localpress briefing --model llava-llama3:latest
+
+# JSON output for agents
+localpress briefing --json
+```
+
+Read-only — never writes to WordPress. Results are cached per-site so repeat calls return instantly; pass `--fresh` to bypass the cache. Each category degrades independently: if WP-CLI isn't configured, `orphans` reports itself unavailable rather than failing the whole call; if Ollama isn't running, the structured summary still comes back with the narrative marked unavailable.
+
 ## Processing Commands
 
 ### `optimize`
@@ -881,7 +900,7 @@ Run as a Model Context Protocol server over stdio. Spawned by an MCP host (Claud
 localpress mcp
 ```
 
-Exposes 20 tools and 3 resources covering setup, discovery, processing, and library ops. See the dedicated [MCP Setup](./MCP-Setup) guide for full host configuration instructions and the tool reference.
+Exposes 47+ tools and 4 resources covering setup, discovery, content, accessibility, processing, and library ops. See the dedicated [MCP Setup](./MCP-Setup) guide for full host configuration instructions and the tool reference.
 
 **Host config example (Claude Desktop):**
 

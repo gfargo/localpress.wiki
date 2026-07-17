@@ -1,6 +1,6 @@
 localpress offers **two paths** to AI agent integration:
 
-1. **MCP server** — `localpress mcp` runs as a stdio Model Context Protocol server. Drop one config block into Claude Desktop / Cursor / Claude Code and the agent gets 20 typed tools and 3 resources. **See the dedicated [MCP Setup](./MCP-Setup) guide.**
+1. **MCP server** — `localpress mcp` runs as a stdio Model Context Protocol server. Drop one config block into Claude Desktop / Cursor / Claude Code / Kiro and the agent gets 47+ typed tools and 4 resources. **See the dedicated [MCP Setup](./MCP-Setup) guide.**
 2. **Markdown skill** — the older, no-protocol path. A markdown document that teaches an agent to shell out to the CLI. Still useful for hosts without MCP support or for composing with an existing WordPress MCP server.
 
 This page covers the **skill path**. For first-party MCP integration, jump to [MCP Setup](./MCP-Setup).
