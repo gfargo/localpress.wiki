@@ -1,5 +1,18 @@
 localpress has 38 commands organized into 12 categories. All commands support `--json` for machine-readable output and `--help` for detailed usage.
 
+## Shared bulk concurrency
+
+Use the global `--concurrency <n>` option with `optimize`, `convert`, `resize`, `remove-bg`, `caption`, `title`, `describe`, `tag`, `vision`, `classify`, `rename`, `regenerate`, `pull`, `export`, or `import`:
+
+```bash
+localpress --concurrency 4 optimize --unoptimized --apply
+localpress --concurrency 4 pull 123 124 125 --to ./downloads
+```
+
+Resolution order is the CLI flag, then `defaults.concurrency` in config, then CPU cores minus one. `remove-bg` starts conservatively at one worker and is capped at two because ONNX inference is memory intensive. ZIP exports are written serially to keep the archive stream valid; directory exports use the resolved concurrency. Results remain in requested attachment order even when work finishes out of order.
+
+Remote media downloads share the same safety layer: HTTP/HTTPS-only URLs, timeouts, bounded response size, transient-error retries, declared-length verification, MIME checks for images, and streaming SHA-256 calculation where needed.
+
 ## Setup Commands
 
 ### `init`
@@ -226,8 +239,8 @@ localpress convert 123 124 --to webp
 # Convert to AVIF with custom quality
 localpress convert 123 --to avif --quality 50
 
-# Convert and replace original
-localpress convert 123 --to webp --replace
+# Keep the source and upload the converted image as a new attachment
+localpress convert 123 --to webp --keep-original
 ```
 
 ### `resize`
@@ -237,12 +250,14 @@ Resize preserving aspect ratio, regenerate thumbnails.
 # Resize to max 1200px wide
 localpress resize 123 124 --max-width 1200
 
-# Resize to exact dimensions (crops if needed)
-localpress resize 123 --width 800 --height 600
+# Constrain both dimensions without cropping
+localpress resize 123 --max-width 800 --max-height 600
 
-# Resize and regenerate WordPress thumbnails
-localpress resize 123 --regenerate-thumbnails
+# Keep the source and upload the resized image as a new attachment
+localpress resize 123 --max-width 1200 --keep-original
 ```
+
+When resize replaces an attachment in place, localpress regenerates WordPress thumbnails when that backend capability is available.
 
 ### `caption`
 Generate alt-text for images using a local [Ollama](https://ollama.com) vision model. No cloud API. No credits.
@@ -439,7 +454,7 @@ localpress remove-bg 123
 # Remove background with white fill
 localpress remove-bg 123 --bg "#ffffff"
 
-# Use the best model (BiRefNet, state-of-the-art, ~224MB)
+# Use the highest-detail built-in model (BiRefNet, ~224MB)
 localpress remove-bg 123 --model birefnet-lite
 
 # Use ISNet for better edge quality than U2-Net (~176MB)
@@ -456,6 +471,12 @@ localpress remove-bg 123 --rembg
 ```
 
 **Available models:** `birefnet-lite` (best, MIT, ~224MB), `isnet-general-use` (great, Apache-2.0, ~176MB), `u2net` (default, Apache-2.0, ~176MB), `silueta` (balanced, ~44MB), `u2netp` (fast, ~4.7MB)
+
+Models are downloaded once and cached under the localpress config directory. Every built-in model has a pinned byte size and upstream checksum; interrupted transfers retry and resume when the server supports byte ranges, while corrupt or truncated results are discarded. A cross-process lock prevents two localpress runs from downloading the same model simultaneously. BiRefNet is pinned to an immutable model revision.
+
+Batch and preview processing reuse one loaded ONNX session instead of loading the model per image. The built-in path also normalizes EXIF orientation, preserves existing source transparency, uses a single-channel resized mask, and validates the alpha threshold before model loading. Output is PNG unless `--bg` flattens it onto a solid color.
+
+> `MODEL_CHECKSUM_DISABLED=1` bypasses model checksum and exact-size verification for custom/testing scenarios. Leave it unset for normal use.
 
 ## Server-side Commands
 
@@ -754,7 +775,7 @@ localpress import ./photos/ --dry-run
 
 **Supported file types:** `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, `.gif`, `.svg`
 
-**Concurrency:** Uploads run in parallel (default: CPU cores - 1). Override with `--concurrency`.
+**Concurrency:** Uploads use the shared concurrency resolution described above. Override with the global `--concurrency` option.
 
 **JSON output** (with `--json`):
 ```json
@@ -781,8 +802,11 @@ localpress pull 123 124
 # Download to a specific directory
 localpress pull 123 --to ./downloads
 
-# Download with original filename
-localpress pull 123 --preserve-filename
+# Include generated thumbnail/medium/large variants
+localpress pull 123 --include-sizes
+
+# Overwrite existing local files
+localpress pull 123 --force
 ```
 
 ### `push`
@@ -852,7 +876,7 @@ Generates completions for all commands with subcommand-specific options, typed a
 See the [History & Undo](./History-And-Undo) guide for the full story; quick reference below.
 
 ### `history`
-Browse the local snapshot archive — every destructive op is snapshotted before WP mutates.
+Browse the local snapshot archive for source and metadata changes. Explicit `--keep-original` runs leave the source untouched and skip binary snapshots.
 
 ```bash
 # List recent sessions
@@ -900,7 +924,7 @@ Run as a Model Context Protocol server over stdio. Spawned by an MCP host (Claud
 localpress mcp
 ```
 
-Exposes 47+ tools and 4 resources covering setup, discovery, content, accessibility, processing, and library ops. See the dedicated [MCP Setup](./MCP-Setup) guide for full host configuration instructions and the tool reference.
+Exposes 52 typed tools and 4 resources covering setup, discovery, content, accessibility, processing, and library ops. See the dedicated [MCP Setup](./MCP-Setup) guide for full host configuration instructions and the tool reference.
 
 **Host config example (Claude Desktop):**
 
@@ -927,7 +951,7 @@ All commands support these global flags:
 | `--dry-run` | Show what would happen without executing |
 | `--apply` | Execute bulk operations (overrides default dry-run) |
 | `--strict` | Fail loudly when capability fallbacks would activate |
-| `--concurrency <n>` | Parallel workers for bulk ops (default: CPU cores - 1) |
+| `--concurrency <n>` | Parallel workers for supported bulk ops (command-specific default/cap) |
 | `--yes` | Skip confirmation prompts |
 
 ## Exit Codes

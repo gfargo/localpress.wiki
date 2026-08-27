@@ -17,8 +17,8 @@ localPress is a CLI tool that processes WordPress media on your local machine an
 
 - **Local processing**: Your laptop's CPU/GPU does the work
 - **WordPress integration**: Works via Application Passwords (built into WP core)
-- **Idempotent operations**: Safe to run repeatedly
-- **Always undoable**: Every destructive op is snapshotted locally and reversible via `localpress undo`
+- **Idempotent processing**: Unchanged sources are skipped instead of processed twice
+- **Reversible by design**: Source and metadata writes capture recovery history for `localpress undo`; explicit keep-original runs skip needless snapshots
 - **Vision AI built in**: Local Ollama vision model generates alt text, titles, descriptions, tags, and content-type classification
 - **AI agent ready**: First-party MCP server + companion markdown skill
 
@@ -29,7 +29,7 @@ localPress is a CLI tool that processes WordPress media on your local machine an
 - **[Configuration](./Configuration)** - Config files, profiles, and site management
 - **[AI Agent Integration](./AI-Agent-Integration)** - Using localpress with Claude Desktop, Cursor, etc.
 - **[MCP Setup](./MCP-Setup)** - First-party Model Context Protocol server for agentic workflows
-- **[History & Undo](./History-And-Undo)** - Time-machine: every destructive op is snapshotted and reversible
+- **[History & Undo](./History-And-Undo)** - Time-machine snapshots for source and metadata changes
 - **[Advanced Usage](./Advanced-Usage)** - Bulk operations, automation, workflows
 - **[Troubleshooting](./Troubleshooting)** - Common issues and solutions
 - **[Development](./Development)** - Contributing, building from source, architecture

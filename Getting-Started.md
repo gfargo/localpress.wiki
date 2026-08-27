@@ -164,7 +164,15 @@ localpress optimize --unoptimized --apply
 ```bash
 localpress remove-bg 123
 # Where 123 is the attachment ID
+
+# Preview model/threshold/background choices before applying
+localpress remove-bg 123 --preview
+
+# Fast lightweight model
+localpress remove-bg 123 --model u2netp
 ```
+
+The model downloads on first use, is checksum-verified, and is reused from the local cache. Batch runs share one loaded model session; built-in background removal uses at most two concurrent workers to keep memory use predictable. Output is a transparent PNG by default, with EXIF orientation and any existing source transparency preserved.
 
 ## Next Steps
 

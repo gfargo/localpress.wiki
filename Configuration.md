@@ -40,7 +40,8 @@ Each WordPress site you connect creates:
   "defaults": {
     "quality": 80,
     "format": "webp",
-    "stripMetadata": true
+    "stripMetadata": true,
+    "concurrency": 4
   },
   "profiles": {
     "hero": {
@@ -130,6 +131,8 @@ localpress config set defaults.captionModel llava-llama3:latest
 
 Defaults are used when options aren't explicitly provided. For `caption`, the resolution order is `--model <flag>` > `config.defaults.captionModel` > the built-in default (`moondream`).
 
+For supported bulk commands, concurrency resolves as `--concurrency` > `defaults.concurrency` > CPU cores minus one. The setting applies to `optimize`, `convert`, `resize`, `remove-bg`, `caption`, `title`, `describe`, `tag`, `vision`, `classify`, `rename`, `regenerate`, `pull`, `export`, and `import`. Memory-sensitive background removal is capped at two built-in ONNX workers; ZIP export uses one writer, while directory export can run in parallel.
+
 ## SSH Configuration (WP-CLI)
 
 For replace-in-place operations and other server-side capabilities, localpress can use WP-CLI over SSH.
@@ -172,9 +175,10 @@ localpress doctor
 ## Security Considerations
 
 ### Application Passwords
-- Stored encrypted in config file
+- Stored locally in the config file; they are not encrypted at rest
+- Config files are created with owner-only `0600` permissions on macOS/Linux
 - Can be revoked from WordPress admin at any time
-- Scope-limited to media operations only
+- Have the same REST permissions as the WordPress user that created them, so use a least-privilege account
 
 ### SSH Keys
 - Private keys never leave your machine
@@ -188,10 +192,10 @@ Config files are created with `0600` permissions (owner read/write only).
 
 | Variable | Purpose |
 |----------|---------|
-| `LOCALPRESS_CONFIG_DIR` | Override config directory |
-| `LOCALPRESS_SITE` | Override active site |
-| `LOCALPRESS_CONCURRENCY` | Override default concurrency |
-| `LOCALPRESS_DRY_RUN` | Force dry-run mode (1=true) |
+| `XDG_CONFIG_HOME` | Override the parent directory used for localpress config/cache data on macOS/Linux |
+| `MODEL_CHECKSUM_DISABLED` | Set to `1`, `true`, or `yes` only to bypass built-in ONNX model integrity checks |
+
+Site, concurrency, and dry-run overrides are CLI options (`--site`, `--concurrency`, and `--dry-run` / `--apply`), not environment variables.
 
 ## Migration
 

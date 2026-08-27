@@ -1,20 +1,26 @@
-> Every destructive op writes a snapshot of the pre-change state. Walk it back with `localpress undo`. Pairs naturally with the MCP server so agents can self-correct.
+> Source-mutating and metadata-writing operations capture the pre-change state when an undo is meaningful. Walk it back with `localpress undo`.
 
-`localpress` ships with a **time-machine** that captures the state of every attachment before any destructive op writes new data to WordPress. If something goes wrong — a bad bulk optimize, a model swap that ruined the lighting, an agent that ran the wrong command — you can walk back to the previous state.
+`localpress` ships with a **time-machine** that captures attachment state before an operation writes processed data or metadata to WordPress. If something goes wrong — a bad bulk optimize, a model swap that ruined the lighting, an agent that ran the wrong command — you can walk back to the previous state.
 
 ## What gets snapshotted
 
 | Operation | Kind | Captures |
 | --- | --- | --- |
-| `optimize` | binary | source file bytes + WP metadata |
-| `convert` | binary | source file bytes + WP metadata |
-| `resize` | binary | source file bytes + WP metadata |
-| `remove-bg` | binary | source file bytes + WP metadata |
+| `optimize` | binary | source file bytes + WP metadata unless `--keep-original` is explicit |
+| `convert` | binary | source file bytes + WP metadata unless `--keep-original` is explicit |
+| `resize` | binary | source file bytes + WP metadata unless `--keep-original` is explicit |
+| `remove-bg` | binary | source file bytes + WP metadata unless `--keep-original` is explicit |
+| `delete` / `watch --delete` | binary | source file bytes + WP metadata before deletion |
 | `caption` | metadata-only | alt-text before-state |
+| `title` / `describe` / `tag` / `vision` | metadata-only | affected metadata fields before-state |
+| `metadata` | metadata-only | directly edited fields before-state |
+| `rename` | metadata-only | attachment slug before-state |
 
 Idempotent skips (when the source hasn't changed since the last op) **don't** create snapshots — they're truly free.
 
-Interactive commands (`edit`, `watch`) aren't snapshotted: `edit` keeps the original locally during the round-trip, and `watch` would create too many redundant snapshots in normal use.
+An explicit `--keep-original` run leaves the source untouched and skips needless snapshot storage. If in-place replacement is requested but unavailable, the automatic REST fallback still retains history. Undo then reports a **partial** restore and re-uploads the original bytes as a new attachment; it does not delete the processed attachment or rewrite references automatically. Interactive preview creates history only after a successful preview is applied, using the exact settings and duration from that preview run.
+
+Normal `edit` and `watch` replacement saves are not snapshotted: `edit` keeps the original locally during the round-trip, and ordinary directory watching would create too many redundant snapshots. Permanent deletes performed by `watch --delete` do capture a binary snapshot first.
 
 ## Where snapshots live
 

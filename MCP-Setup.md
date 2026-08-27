@@ -1,6 +1,6 @@
 > Connect localpress to an MCP host (Claude Desktop, Cursor, Claude Code, VS Code, Kiro) and let an AI agent drive your media library directly.
 
-`localpress mcp` is a stdio [Model Context Protocol](https://modelcontextprotocol.io) server. It exposes 47+ typed tools and 4 resources, all backed by the same engine the CLI uses. Same binary, new entrypoint — no daemon, no hosting, no separate config.
+`localpress mcp` is a stdio [Model Context Protocol](https://modelcontextprotocol.io) server. It exposes 52 typed tools and 4 resources, all backed by the same engine the CLI uses. Same binary, new entrypoint — no daemon, no hosting, no separate config.
 
 ## What you get
 
@@ -106,7 +106,7 @@ The agent should call the `sites_list` tool and return the list. If it doesn't s
 
 ## What's available
 
-### Tools (47+)
+### Tools (52)
 
 | Category | Tool | Description |
 | --- | --- | --- |
@@ -190,13 +190,15 @@ Every tool accepts an optional `site` argument. When omitted, the active site fr
 
 ## Parallelism
 
-Bulk tools (`optimize`, `convert`, `resize`, `remove_bg`, `caption`, `export`, `import`) accept an optional `concurrency` field. Without it, the CLI defaults to CPU count − 1. Set it explicitly for large libraries:
+Bulk tools (`optimize`, `convert`, `resize`, `remove_bg`, `caption`, `generate_title`, `generate_description`, `tag`, `vision`, `classify`, `rename`, `regenerate`, `pull`, `export`, and `import`) accept an optional positive-integer `concurrency` field. Resolution is the MCP/CLI value, then `defaults.concurrency`, then CPU count minus one:
 
 ```jsonc
 { "name": "caption", "arguments": { "missingAlt": true, "apply": true, "concurrency": 4 } }
 ```
 
 Bulk captioning ~300 images at ~6-18s each drops from 30-90 minutes serially to ~8-23 minutes at concurrency=4.
+
+Background removal uses one reusable ONNX session for the batch and caps built-in inference at two workers to avoid multiplying large-model memory pressure. ZIP export uses a single archive writer; directory exports use the resolved concurrency.
 
 ## Safe-by-default for bulk operations
 
